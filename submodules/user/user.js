@@ -462,9 +462,6 @@ define(function(require) {
 					self.accountCapabilitiesEnrollments(function(enrollments) {
 						callback(null, enrollments);
 					});
-				},
-				userGetNoMatchCallflow: function(callback) {
-					self.getNoMatchCallflow(callback);
 				}
 			}, monster.util.getCapability('caller_id.external_numbers').isEnabled && {
 				cidNumbers: function(next) {
@@ -537,13 +534,12 @@ define(function(require) {
 				tabsWithCidSelectors = _.keys(cidSelectorsPerTab),
 				selectorsWithReflectedValue = _.spread(_.intersection)(_.map(cidSelectorsPerTab)),
 				hasExternalCallerId = monster.util.getCapability('caller_id.external_numbers').isEnabled,
-				carrierType = self.appFlags.carrierType,
 				user_html = $(self.getTemplate({
 					name: 'edit',
 					data: _.merge({
 						hasExternalCallerId: hasExternalCallerId,
 						showPAssertedIdentity: monster.config.whitelabel.showPAssertedIdentity,
-						enable911ExtAddress: _.get(monster, 'config.featureFlags.enable911ExtAddress', false) && carrierType === 'useBlended',
+						enable911ExtAddress: _.get(monster, 'config.featureFlags.enable911ExtAddress', false),
 						hasServiceTiers: !_.isEmpty(self.appFlags.accountTiersEnrollments),
 						serviceTiers: self.appFlags.accountTiersEnrollments,
 						data: {
@@ -1238,7 +1234,7 @@ define(function(require) {
 							}
 						],
 						function(err, results) {
-							callback(null, results.enrollments);
+							callback(null, results.enrollments)
 						});
 					}
 				}, function(err, results) {
